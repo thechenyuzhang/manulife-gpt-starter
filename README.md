@@ -1,22 +1,21 @@
-This sample project is built for Manulife's internal hackathon to show how to connect to ChatGPT
+# Manulife GPT • Guided conversation prototype
 
-# how to run the project
+This hackathon starter explores a chat interface that asks follow-up questions about insurance product needs. Its main design decision is which information the assistant should gather before responding.
 
-step 1: install packages by running
+## How it works
 
-```
-npm ci
-```
+Open [App.js](src/App.js) to inspect the system message, the conversation state and `onSubmit`. [The entry point](src/index.js) mounts the client. A [sample PDF](public/demo.pdf) is also included.
 
-step 2: create a .env file with your ChatGPT token
-REACT_APP_OPENAI_API_KEY="<your token>"
+Inspect the form with synthetic details. Keep real policy data and model credentials out of browser builds. The historical client calls a hosted model and requires a protected backend before real-world use.
 
-step 3: run the following script to run
+## Local setup
 
-```
-npm run start
+```sh
+npm ci && npm start
 ```
 
-# demo
+## What you can inspect
 
-![final demo](./demo.pdf)
+The available implementation demonstrates a prompt-driven exchange. The PDF alone does not establish document retrieval or a verified answer against policy language.
+
+Local verification covered syntax in 4 JavaScript or TypeScript files. The command above is a setup path. A complete application build remains unverified.
