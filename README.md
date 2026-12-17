@@ -1,35 +1,32 @@
-# Manulife GPT · Guided conversation prototype
+# Manulife GPT · What survives a follow-up question?
 
-This hackathon starter explores a chat interface that asks follow-up questions about insurance product needs. Its main design decision is which information the assistant should gather before responding.
+I explored a deceptively simple part of insurance conversations in this 2023 hackathon prototype. Can an assistant ask one question at a time and retain what the customer already said?
 
-## A conversation with a missing detail
+The [system prompt and submit handler](src/App.js#L70-L119) offer a concrete example of how a chat window can look coherent while the next request loses information.
 
-Imagine a fictional customer opening with “I want to understand the available options.” The useful first response is a question that narrows the request. A possible exchange for reviewing the interface is shown below.
+## Trace two turns without a model
 
-> **Customer** · I want to compare options for my household.
->
-> **Assistant** · Which part of the comparison would you like to understand first?
->
-> **Customer** · I am trying to understand which terms differ between the two examples.
+Suppose a fictional user says “I want to compare two examples” and the assistant replies “Which terms matter to you?”
 
-Now inspect the conversation state. The next request should carry forward the customer's stated goal without inventing details about their household. These lines are an illustrative script, with no policy recommendation or recorded model output.
+| Point in `onSubmit` | Messages in order |
+|---|---|
+| First request | System, user goal |
+| State saved after the response | System, assistant question |
+| Next request with “The exclusions” | System, assistant question, user follow-up |
 
-## Implementation
+The response handler appends to the earlier `messageList`, dropping the first user message from the saved context. The visible transcript has separate state. This is a source-level trace with invented lines. A regression test should assert that both user turns reach the second request.
 
-Open [App.js](src/App.js) to inspect the system message, the conversation state and `onSubmit`. [The entry point](src/index.js) mounts the client. A [sample PDF](public/demo.pdf) is also included.
+## What the prototype can establish
 
-Inspect the form with synthetic details. Keep real policy data and model credentials out of browser builds. The historical client calls a hosted model and requires a protected backend before real-world use.
+The prompt asks for identity and health details and instructs the model to introduce itself as licensed. That claim is unsupported. The [sample PDF](public/demo.pdf) has no demonstrated retrieval path into the exchange. This is an archived intake experiment, unsuitable for policy advice or personal information.
 
-## Run locally
+<details>
+<summary>Inspect the client with fictional inputs</summary>
 
 ```sh
 npm ci && npm start
 ```
 
-## Prototype scope
+Follow [the React entry point](src/index.js) to [App.js](src/App.js). Inspect the message arrays with synthetic text and a mocked completion. The historical browser client logs messages and calls a hosted model. Keep credentials and real policy data out of the client.
 
-The available implementation demonstrates a prompt-driven exchange. The PDF alone does not establish document retrieval or a verified answer against policy language.
-
-## Review criteria
-
-Look for unnecessary requests for personal information, repeated questions and specific claims without a source. A future document-grounded version would need to point to the exact passage behind each answer and make missing coverage explicit. For a hackathon walkthrough, the most informative evidence is the sequence of questions the interface preserves.
+</details>
